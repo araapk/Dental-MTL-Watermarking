@@ -1,0 +1,8 @@
+{
+  "optimizer": "sam",
+  "m1": "convnext_femto",
+  "m2": "vgg16",
+  "selection_mode": "cross_family",
+  "criterion": "Recall + Precision + F1 (Task 1 & Task 2)",
+  "dataset": "test"
+}

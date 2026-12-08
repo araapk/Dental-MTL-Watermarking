@@ -1,0 +1,570 @@
+filepath,label_binary,label_6class
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\127.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_2.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\112.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\240.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\23.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\29.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\28.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\212.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_412.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\110.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_06aceb48-Rahimi_Arefeh_2022-06-12142023_jpg.rf.b62d661974ce3787df44f0b5c6a6bc3b.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\104.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\142.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\222.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\85.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\225.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1cbffe8b-Mohamadi_Jasem_2022-06-12141714_jpg.rf.9ffe399cb006c4bffa98066cab1e1bee.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\91.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\53.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\154.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\125.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\223.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\51.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_213.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_541.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\144.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\150.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\92.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\111.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_474.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\127.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\38.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\68.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\137.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0c9e1e1a-Rezaee_Mostafa_2022-06-12140251_jpg.rf.4b60e140ac86f7eda3dde69ef867de7f.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_11.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_153.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\137.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_177.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\103.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\58.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\33.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1aa635ec-Solati_Alamtaj_2022-06-12140737_jpg.rf.2b5691017fd294c0bf75cb49a81b9fec.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_98.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_0b2b1550-NAJIBMARDANLO_ZAHRA_2020-07-19121046_jpg.rf.7858c24543978bd956c3f0f948694f58.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\114.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\253.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\194.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_179.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0bbd4b0b-Saiidi_Mohammaad_2022-06-12142504_jpg.rf.66a5e42f18d83ee4b41c0eef134932e9.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\105.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_134.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_02b46381-Rezaee_Maryam_2022-06-12141528_jpg.rf.e18da34d0719988fe97e598ffb563d50.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_223260aa-Qanbari_Somayeh_2022-06-12140459_jpg.rf.5a1ac2193c513609b789e29873b6a452.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_265.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\147.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\258.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\139.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_117.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\194.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\23.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\188.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\94.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\54.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_607.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\65.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\226.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_34.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_509.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\86.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\125.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\239.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\101.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\23.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\35.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\110.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\84.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\46.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\113.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_2250840000-jpg_png_jpg.rf.1f7402647b5784bc94246b7c01c06813.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_026e78e8-GHASEMI_MASOMEH_2020-06-15134512_jpg.rf.393408c183ac283f88dd529eaf92798b.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_503.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\110.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\66.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_553.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\73.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\19.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\260.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\209.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\45.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\219.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\108.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\244.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_000dc27f-NAJIB_MARDANLOO_MASUME_2020-07-12185357_jpg.rf.5ec807d5a0ea9fcdd499288532bb7751.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\68.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\187.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_191.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_152.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_198.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\11.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\176.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\25.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\52.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_510.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_673.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\116.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\107.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\82.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_128.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_159.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\81.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_600.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\48.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0a4f2d22-Hematian_Fariba_57y_31052021_132542_jpg.rf.a5ac849996e00319d19be7bc6ddeef40.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_161.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_462.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\177.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\199.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\204.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\20.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\114.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\61.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\62.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\166.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\114.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\120.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\245.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1216f0f0-Hasani_Ali_2022-06-12142152_jpg.rf.f7478d93e2d8b0aa12e100a5ede5827c.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_07246a96-DIRIKVAND_REZA_2020-06-29174111_jpg.rf.09c60f2a3c26a11e0df1d47684a8458f.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\143.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\199.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\29.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\46.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_592.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\124.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_120dfa9b-JAFARNADERY_JAVID_2020-06-07092041_jpg.rf.199d823ce030a2a2369bbe7f357825bf.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\145.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_55.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\139.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\183.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\246.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\2.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_120140000-jpg_png_jpg.rf.4dd6c9b344d487a5c39b83a5f28b3cd3.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\71.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_233.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\45.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1205650000-jpg_png_jpg.rf.445cee17e4944ffe81bba06f94c517a5.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\90.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_238.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\246.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1168800000-jpg_png_jpg.rf.dea2ceeef263be2833a362c9e6ae2942.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_21228ae7-TABATABAE_MOTAHARE_2020-08-24210353_jpg.rf.874fd4f8a4cc6d1cf54868e6b06de1dd.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\28.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\242.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_201.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\61.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_000dc27f-NAJIB_MARDANLOO_MASUME_2020-07-12185357_jpg.rf.acf2ab5370704f400306d8fb70e1d53d.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\1.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_00cf39c1-Karaptiyan_Robert_50yo_13032021_185908_jpg.rf.cf06f4c4c30118529996dc5de3215cfe.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\3.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\86.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\152.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_240.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\164.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\217.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\162.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_12780c93-Parhizkar_Marziyeh_2022-06-12140432_jpg.rf.ce49061dd7eb4a3c7a7cbcd54f40d74e.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\203.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\22.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\215.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\252.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\203.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\143.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\90.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\173.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\227.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\122.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\176.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\157.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\119.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\232.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\19.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_170.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\75.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1241720000-jpg_png_jpg.rf.879f210c2d3e8e6d6dcb50e70f9d9649.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\62.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0f54b2e7-Sourman_shahi_Ahmad_2022-06-12141947_jpg.rf.074bc3997b0b6ea5cd96e7b37581fafa.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\66.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\15.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\6.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_392.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1256860000-jpg_png_jpg.rf.56dadfd245e10341db88c0acd411ba74.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\135.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\68.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\139.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_66.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\180.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\80.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\122.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\18.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\204.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_157.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\85.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1230940000-jpg_png_jpg.rf.0926ffb5334bae581e976c2b28bcb6c9.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\79.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\166.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1cbffe8b-Mohamadi_Jasem_2022-06-12141714_jpg.rf.072c1a3ef3b69baeffdb587074ac895b.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_06aceb48-Rahimi_Arefeh_2022-06-12142023_jpg.rf.7091f85eeb6da7340c1520bd101ef3dc.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_045b3b84-PIRI_NAJME_2020-02-18184406_jpg.rf.ac195ee8ee5f9fcd237d911bb7bc49a3.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\164.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\66.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_100.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\211.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_562.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_110.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\217.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\131.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_093ca428-CHOPANI_MAHNAZ_2020-07-21161258_jpg.rf.01545a306b157a3ec83316629485a776.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\87.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_640.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\92.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\28.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\120.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\49.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_093ca428-CHOPANI_MAHNAZ_2020-07-21161258_jpg.rf.d277c7fe0b25fe17500c197f504ad1dc.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\2.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\133.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\130.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\237.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1792070000-jpg_png_jpg.rf.5281d9fe98db58541c5ec8d753f79a80.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_557.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_191.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1133820000-jpg_png_jpg.rf.59231840dd0f8e18dc68a6350b9badd2.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\250.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\194.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\138.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_406.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_281.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\222.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\191.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_294.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_136.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_211.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\133.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\52.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\194.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\31.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\41.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\236.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\53.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\210.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0043783e-Asiadar_Leila_2022-06-12141026_jpg.rf.8c893a09b140f180758aab72d06ec6c4.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\42.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_17.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\55.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_472.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_223.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1149910000-jpg_png_jpg.rf.3b7dc54eb4c33c12cc10414133b0d126.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_150.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0a4f2d22-Hematian_Fariba_57y_31052021_132542_jpg.rf.48708f233293f8f07b3474084f155ca5.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\209.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\46.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\127.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1625e3d5-Rezaee_Alireza_2022-06-12142256_jpg.rf.eb0df41c63f99960426765a70c75b128.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\40.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\135.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\51.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\18.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\158.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\9.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_550.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_2250840000-jpg_png_jpg.rf.fc86be33d31d59344537eea2a479bf8d.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_0f43899f-GhAZANFARY_ZAHRA_2020-07-21110533_jpg.rf.8b90201d58cd73505ee2a879816199da.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\157.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\223.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\123.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\76.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\30.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_324.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\115.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\170.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_363.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\232.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\215.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\120.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\155.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0043783e-Asiadar_Leila_2022-06-12141026_jpg.rf.45c50eaf2ab1df86a82111af2e1046cc.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\141.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_045b3b84-PIRI_NAJME_2020-02-18184406_jpg.rf.bf6b65cc577e813673fe2388761e3ee9.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1045540000-jpg_png_jpg.rf.525c501f0b303ab228a37d9431c65aaa.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1625e3d5-Rezaee_Alireza_2022-06-12142256_jpg.rf.05f6c67921caf2efaeeca118240b9b7d.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\152.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\196.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_02b46381-Rezaee_Maryam_2022-06-12141528_jpg.rf.f65a2bd74f333350e4d5bf856a183870.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_174.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_693.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_212.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_583.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\11.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\43.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\34.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_241.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_273.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\196.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\94.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\161.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_104.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\250.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\95.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_306.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_120dfa9b-JAFARNADERY_JAVID_2020-06-07092041_jpg.rf.49a49aa62844ddb85ee91a6105f56347.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1226290000-jpg_png_jpg.rf.9f182512df65649fe459e803e937d3a7.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\30.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\83.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_100.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\102.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_07246a96-DIRIKVAND_REZA_2020-06-29174111_jpg.rf.65c070a85c38a5187c3dc966e8656ea6.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_05e07869-Rahimi_Moslem_2022-06-12141630_jpg.rf.f51664822cd5ae4026987f102e6a1d77.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_258.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\136.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\187.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_164.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\100.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\151.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\215.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\229.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_272.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\220.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_467.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Fractured Teeth\rf_4132160000-jpg_png_jpg.rf.c23dc17f0bb7b9febcfd62579014ee03.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0d2df2d7-SABOHI_ZAHRA_2020-08-25101609_jpg.rf.d4e5d49eee21587728d09a41e490c99c.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0d2df2d7-SABOHI_ZAHRA_2020-08-25101609_jpg.rf.0851c5df7b6315f510917405fc9b04ff.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\218.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_475.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_523.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_92.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_09381672-JAMASBI_DAVOOD_2020-08-18114658_jpg.rf.101a63d1d459ed8dec06340c51fb343a.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_11582aaa-Ebrahimi_Sirous_54y_31052021_111946_jpg.rf.29af6af6ed6a06cdf17de34871983364.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\42.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1241720000-jpg_png_jpg.rf.f2804512164612e5a550fa936a060a47.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_455.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\101.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\32.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\51.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\178.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\13.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\170.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_187.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\122.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\184.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\211.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\77.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_420.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\11.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_572.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\110.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\241.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\71.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1216f0f0-Hasani_Ali_2022-06-12142152_jpg.rf.fc7e030a6b64bc7826add909977f6044.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1173700000-jpg_png_jpg.rf.ea5b8a0ad7a24f49a4f30803603d670f.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_093ca428-CHOPANI_MAHNAZ_2020-07-21161258_jpg.rf.3cc641aa09615e78ee72b19310914f39.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\21.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\117.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\116.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\173.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\10.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_124.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_22.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_365.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1625e3d5-Rezaee_Alireza_2022-06-12142256_jpg.rf.15567862431e2862360a83125237e7f1.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_183.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\202.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0f242450-GHASEMI_MARYAM_2020-08-01173228_jpg.rf.d57fdad4875c7688603c031be918223a.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0f54b2e7-Sourman_shahi_Ahmad_2022-06-12141947_jpg.rf.0ff0b3bcc8f2ff32f4a837603463e98b.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\109.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1256860000-jpg_png_jpg.rf.75e41f9b530efd04bcc9ee3ff983ef0f.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_194.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_12f17961-Khalajamirhoseini_Hediyeh_2022-06-12140652_jpg.rf.107188bef95b2ae9895f7ca5094c950f.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\260.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\129.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_77.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\15.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\159.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_105.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_0a51382f-ZAREII_HAMDOLAH_2020-07-19122324_jpg.rf.d86f11b3426b955345f9084d1335ddcd.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_67.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\213.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\180.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Fractured Teeth\rf_6d10fc03-Jalili_Hojat_48yo_15112020_155848_jpg.rf.593f8255b3e5a2ee8fe68f089ae3f59f.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_605.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_679.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\223.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1224590000-jpg_png_jpg.rf.ee49a64ee514ee654770acedd3d2946c.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_204.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_97.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\203.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\85.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\149.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\159.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\93.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\68.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Fractured Teeth\rf_2409800000-jpg_png_jpg.rf.fd1220134e0c1350e5cff636dcfa51d9.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\211.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\254.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_141.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\55.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\51.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_01b0dd74-Gazavandi_Neda_2022-05-14190158_jpg.rf.6f4e36f96fd7c3a282e41964bb95d9a0.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\43.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_192.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\32.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\107.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\137.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1aa635ec-Solati_Alamtaj_2022-06-12140737_jpg.rf.2be5884bf57bec9110993427afb12261.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\162.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\215.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_534.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\37.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\177.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\108.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Fractured Teeth\rf_52ea44f6-TABATABAEI_ABOLFAZL_2020-07-12195240_jpg.rf.0781773b0958b056f18efae0be37469b.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\228.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\229.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\20.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\133.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\62.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\163.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\25.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_162.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\119.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_220.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\65.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\5.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\59.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_033516be-SAFAPOOR_MOHAMMADHOSEIN_2020-07-21162045_jpg.rf.aece915e145435fbde0b7af1fb5c084b.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\64.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_047576e0-ROSHAN_HOSEYN_2020-08-19104705_jpg.rf.a0784270bd22dbfb06e4382d374070d2.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\260.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_696.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\146.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_00cf39c1-Karaptiyan_Robert_50yo_13032021_185908_jpg.rf.631374940025287ecb9a7c415cd7365a.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\117.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1045540000-jpg_png_jpg.rf.0fe24d1ffaa55dad66e285a364bd2e58.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\38.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_303.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\104.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\167.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\131.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_168.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\26.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\8.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_117.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\84.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\218.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\229.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\219.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_59.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\50.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\84.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\171.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_01b0dd74-Gazavandi_Neda_2022-05-14190158_jpg.rf.dbcd914396675b9d46b33441e92f64a8.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_195.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\141.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\6.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\259.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\243.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_187.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_173.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_529.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_125.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_026e78e8-GHASEMI_MASOMEH_2020-06-15134512_jpg.rf.2dc9752aaaa6977f10a8d96b72ab3234.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\248.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\250.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\240.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\162.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\49.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\14.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_41.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\153.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\214.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\230.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_366.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_141.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_224.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_524.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1220920000-jpg_png_jpg.rf.5fa442396a5ab3fe11903c1390f0edd6.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\150.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\2.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_1.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\26.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\218.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\239.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_428.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\79.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\257.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\77.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_00cf39c1-Karaptiyan_Robert_50yo_13032021_185908_jpg.rf.23d7f81cf0b5b521bb25578111bd172e.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_0f43899f-GhAZANFARY_ZAHRA_2020-07-21110533_jpg.rf.355e913d071b77995dea00c6e3eb1b6e.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\62.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Infection\70.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\59.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_639.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_120dfa9b-JAFARNADERY_JAVID_2020-06-07092041_jpg.rf.bf859afc803c39f6d1154984d348fb39.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\225.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\12.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\56.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\70.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\117.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\103.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_1a416acc-Faraji_Amir_hoseyn_39yo_01062021_193211_jpg.rf.4f23e6fc9ce6c865ebb32608219086fb.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\153.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\251.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\125.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\136.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\230.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1220920000-jpg_png_jpg.rf.29458437428bb28f87ce36bc1cda2561.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\97.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\19.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_181.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\172.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_691.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_275.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\163.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\128.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1261690000-jpg_png_jpg.rf.c65e194e3a28ee2df23eadd14c52511e.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\104.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_0a51382f-ZAREII_HAMDOLAH_2020-07-19122324_jpg.rf.4d26d43e468c7c5937458e7822f7da27.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0d2df2d7-SABOHI_ZAHRA_2020-08-25101609_jpg.rf.8b0cdddb8f5e538b0ee18e1c75bfb0c1.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\221.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\165.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\204.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_120140000-jpg_png_jpg.rf.e41a42b3a1b71c655537dbc35e542a40.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\207.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\177.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\229.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Fractured Teeth\92.jpg,1,5
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\164.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_452.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_339.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_280.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Impacted teeth\dentex_train_132.png,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\88.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\208.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\165.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\247.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\2.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\170.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\201.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\39.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\121.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\15.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\71.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\87.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\163.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Impacted teeth\123.jpg,1,2
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\222.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\132.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_12780c93-Parhizkar_Marziyeh_2022-06-12140432_jpg.rf.53c4a3740a1cc5d6806ae7320f16c184.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\231.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_0043783e-Asiadar_Leila_2022-06-12141026_jpg.rf.c6ce97f40a53e4faf304b410bfe38966.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_395.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Caries\72.jpg,1,1
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_387.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\BDC-BDR\rf_2250840000-jpg_png_jpg.rf.efcb933eb38579e453279d4ef9504bcd.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\dentex_train_27.png,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Data Tambahan Minoritas\Infection\rf_1230940000-jpg_png_jpg.rf.7c609bd91388bde71bfc91a01e662e3b.jpg,1,4
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\96.jpg,0,0
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\BDC-BDR\30.jpg,1,3
+D:\Kuliah\Tahun 4\Semester 7\Tugas Akhir\Dataset\Dental OPG XRAY Dataset\Dental OPG XRAY Dataset\Dental OPG (Classification)\Healthy Teeth\185.jpg,0,0

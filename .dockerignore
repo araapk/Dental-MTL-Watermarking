@@ -1,0 +1,12 @@
+.venv/
+.claude/
+.agents/
+web/node_modules/
+notebooks/
+data_splits/
+data_splits_40_10_50/
+outputs_40_10_50/
+outputs/figures/
+*.zip
+__pycache__/
+*.pyc

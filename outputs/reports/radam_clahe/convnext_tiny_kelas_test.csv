@@ -1,0 +1,8 @@
+Model,Task,Kelas,TP,TN,FP,FN,Presisi (%),Recall (%),F1 (%),Top1 (%),Top2 (%),Top3 (%),Top4 (%),Top5 (%),Top6 (%)
+CONVNEXT_TINY,Task 1 (Biner),Sakit vs Sehat,86,5,29,2,74.78,97.73,84.73,74.59,100.0,,,,
+CONVNEXT_TINY,Task 2 (6-Kelas),Healthy Teeth,10,73,15,24,40.0,29.41,33.9,29.41,70.59,100.0,100.0,100.0,100.0
+CONVNEXT_TINY,Task 2 (6-Kelas),Caries,5,85,19,13,20.83,27.78,23.81,27.78,61.11,88.89,88.89,100.0,100.0
+CONVNEXT_TINY,Task 2 (6-Kelas),Impacted teeth,7,83,19,13,26.92,35.0,30.43,35.0,60.0,90.0,100.0,100.0,100.0
+CONVNEXT_TINY,Task 2 (6-Kelas),BDC-BDR,8,104,1,9,88.89,47.06,61.54,47.06,64.71,76.47,82.35,100.0,100.0
+CONVNEXT_TINY,Task 2 (6-Kelas),Infection,27,81,11,3,71.05,90.0,79.41,90.0,96.67,96.67,96.67,100.0,100.0
+CONVNEXT_TINY,Task 2 (6-Kelas),Fractured Teeth,0,119,0,3,0.0,0.0,0.0,0.0,0.0,33.33,33.33,66.67,100.0

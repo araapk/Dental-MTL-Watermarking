@@ -1,0 +1,59 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Dataset gambar asli di root (tidak boleh di-push ke GitHub karena ukurannya besar)
+/data/
+/dataset/
+*.zip
+*.tar.gz
+
+# Bobot model besar (>100MB dihindari dari git push) & hasil output gambar berat
+outputs/models/**/*.pth
+outputs/figures/
+outputs/reports/validasi_uat_skala_1_5.csv
+outputs_40_10_50/models/**/*.pth
+outputs_40_10_50/figures/
+outputs_40_10_50/reports/validasi_uat_skala_1_5.csv
+*.pth
+*.pt
+*.h5
+*.keras
+!outputs/models/.gitkeep
+
+# Environment & Web Build
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+web/node_modules/
+web/dist/
+.vercel/
+web/.vercel/
+
+# Logs, keys & OS files
+*.log
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# AI Agent / Claude local config
+.claude/
+.agents/
+.gemini/
+.cursor/
+.windsurf/
+CLAUDE.md
+AGENTS.md
