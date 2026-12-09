@@ -730,35 +730,31 @@ export default function App() {
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        // Preprocessing ke rasio standar 1:2 (448x224) via kanvas bikubik
+        // Preprocessing rasio standar 1:2 (448x224) identik dengan ModernDentalPreprocessing (crop tengah proporsional tanpa padding hitam)
         const canvas = document.createElement("canvas");
         canvas.width = 448;
         canvas.height = 224;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#020617";
-        ctx.fillRect(0, 0, 448, 224);
 
         const origW = img.width;
         const origH = img.height;
         const targetRatio = 448 / 224;
         const srcRatio = origW / origH;
 
-        let drawW, drawH, drawX, drawY;
-        if (srcRatio > targetRatio) {
-          drawW = 448;
-          drawH = Math.round(448 / srcRatio);
-          drawX = 0;
-          drawY = Math.round((224 - drawH) / 2);
-        } else {
-          drawH = 224;
-          drawW = Math.round(224 * srcRatio);
-          drawX = Math.round((448 - drawW) / 2);
-          drawY = 0;
+        let sx = 0, sy = 0, sw = origW, sh = origH;
+        if (Math.abs(srcRatio - targetRatio) > 0.15) {
+          if (srcRatio > targetRatio) {
+            sw = Math.round(origH * targetRatio);
+            sx = Math.round((origW - sw) / 2);
+          } else {
+            sh = Math.round(origW / targetRatio);
+            sy = Math.round((origH - sh) / 2);
+          }
         }
 
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 448, 224);
 
         // Ekstraksi fitur visual densitas pixel radiograf untuk auto-identifikasi fitur
         const imgData = ctx.getImageData(0, 0, 448, 224);
