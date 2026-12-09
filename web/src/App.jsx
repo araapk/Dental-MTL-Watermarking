@@ -387,12 +387,19 @@ export default function App() {
   const [activeTab, setActiveTab] = useState("all");
   const [history, setHistory] = useState([]);
   const [darkMode, setDarkMode] = useState(false);
-  const [latency, setLatency] = useState(48);
+  const [latency, setLatency] = useState(null);
+  const [isCheckingServer, setIsCheckingServer] = useState(true);
+  const [serverCuda, setServerCuda] = useState(false);
 
-  // Koneksi Backend GPU Server (mendukung ?api=..., VITE_API_URL, maupun same-origin)
+  // Koneksi Backend AI Server (mendukung ?api=..., VITE_API_URL, same-origin, & static host)
   const [serverUrl] = useState(() => {
+    const CLOUD_API_URL = 'https://dental-mtl-watermarking.blackglacier-5b76684d.malaysiawest.azurecontainerapps.io';
     try {
-      if (typeof window !== 'undefined' && window.location) {
+      const hasWindow = typeof window !== 'undefined' && window.location;
+      const isHttps = hasWindow && window.location.protocol === 'https:';
+      const hostname = hasWindow ? window.location.hostname : '';
+
+      if (hasWindow) {
         const params = new URLSearchParams(window.location.search);
         const qApi = params.get('api');
         if (qApi) {
@@ -401,9 +408,12 @@ export default function App() {
         }
       }
       const saved = localStorage.getItem('dental_gpu_server_url');
-      if (saved) return saved;
+      if (saved && !(isHttps && saved.startsWith('http://'))) return saved;
       if (import.meta.env && import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL;
-      if (typeof window !== 'undefined' && window.location && !['5173', '4173'].includes(window.location.port)) {
+      if (/\.(hf\.space|github\.io|netlify\.app|vercel\.app)$/i.test(hostname)) {
+        return CLOUD_API_URL;
+      }
+      if (hasWindow && !['5173', '4173'].includes(window.location.port)) {
         return window.location.origin;
       }
       return 'http://localhost:8000';
@@ -434,11 +444,12 @@ export default function App() {
     }
   };
 
-  // Cek status koneksi backend PyTorch melalui JSON endpoint /health
+  // Cek status koneksi backend PyTorch melalui JSON endpoint /health (timeout 25s untuk cold start cloud)
   const checkGpuServer = async () => {
+    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     try {
       const ctrl = new AbortController();
-      const tId = setTimeout(() => ctrl.abort(), 5000);
+      const tId = setTimeout(() => ctrl.abort(), 25000);
       const baseUrl = serverUrl.replace(/\/+$/, '');
       const res = await fetch(`${baseUrl}/health`, { method: "GET", signal: ctrl.signal });
       clearTimeout(tId);
@@ -446,13 +457,20 @@ export default function App() {
       if (res.ok && contentType.includes("application/json")) {
         const data = await res.json();
         const isOnline = Boolean(data && data.status === "online");
+        const rtt = Math.max(1, Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0));
         setGpuServerOnline(isOnline);
-        if (isOnline) syncValidationFromServer();
+        setServerCuda(Boolean(data && data.cuda_available));
+        if (isOnline) {
+          setLatency(rtt);
+          syncValidationFromServer();
+        }
       } else {
         setGpuServerOnline(false);
       }
     } catch (e) {
       setGpuServerOnline(false);
+    } finally {
+      setIsCheckingServer(false);
     }
   };
 
@@ -833,7 +851,7 @@ export default function App() {
     try {
       setAnalysisStep("2. Menjalankan inferensi Multi-Task Learning di PyTorch...");
       const ctrl = new AbortController();
-      const tId = setTimeout(() => ctrl.abort(), 60000);
+      const tId = setTimeout(() => ctrl.abort(), 90000);
       const baseUrl = serverUrl.replace(/\/+$/, '');
       const res = await fetch(`${baseUrl}/predict`, {
           method: "POST",
@@ -956,7 +974,7 @@ export default function App() {
           setHistory(prev => [result, ...prev]);
           setGpuServerOnline(true);
           setIsAnalyzing(false);
-          setLatency(Math.floor(Math.random() * 12) + 38);
+          if (sData.qos?.total_ms) setLatency(Math.round(sData.qos.total_ms));
           return;
         }
       } catch (err) {
@@ -1128,10 +1146,20 @@ export default function App() {
             <div className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-medium ${
               gpuServerOnline 
                 ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400'
-                : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                : isCheckingServer
+                  ? 'bg-amber-50/70 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300'
+                  : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
             }`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${gpuServerOnline ? 'bg-emerald-500' : 'bg-slate-400'}`}></span>
-              <span>{gpuServerOnline ? `GPU Aktif (${latency} ms)` : `Mode Lokal`}</span>
+              <span className={`w-1.5 h-1.5 rounded-full ${
+                gpuServerOnline ? 'bg-emerald-500' : isCheckingServer ? 'bg-amber-500 animate-pulse' : 'bg-slate-400'
+              }`}></span>
+              <span>
+                {gpuServerOnline
+                  ? `${serverCuda ? 'GPU Aktif' : 'Server Cloud Aktif'}${latency !== null ? ` (${latency} ms)` : ''}`
+                  : isCheckingServer
+                    ? 'Menghubungkan Server...'
+                    : 'Mode Lokal'}
+              </span>
             </div>
 
             <button 

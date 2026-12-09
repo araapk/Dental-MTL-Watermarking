@@ -1,10 +1,3 @@
----
-title: DentalScan MTL Watermarking
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # dental-mtl-watermarking
 
 Repositori ini memuat implementasi resmi untuk penelitian Tugas Akhir:
@@ -53,9 +46,13 @@ dental-mtl-watermarking/
 │   ├── 02_evaluate.py                  # Evaluasi metrik klinis & confusion matrix per model
 │   ├── 03_compare_models.py            # Komparasi semua model, ensemble, & CLAHE vs non-CLAHE
 │   └── 04_run_all_models.py            # Orkestrator otomatis seluruh model & optimizer
-├── web/                                # Frontend React + Tailwind CSS (UI Klinis)
-├── server.py                           # Backend PyTorch GPU Inference & Server Web UAT
-├── requirements.txt                    # Daftar dependensi Python
+├── web/                                # Frontend React + Vite + Tailwind CSS (UI Klinis Utama)
+│   └── dist/                           # Build statis siap layan oleh server.py / static host
+├── server.py                           # Backend HTTP PyTorch Inference, Watermarking, & UAT API
+├── app.py                              # Prototipe lokal lama berbasis Streamlit (opsional/legacy)
+├── Dockerfile                          # Image container produksi (menjalankan server.py di port 7860)
+├── requirements.txt                    # Daftar dependensi lengkap (training & eksperimen lokal)
+├── requirements-deploy.txt             # Dependensi ringan CPU untuk deployment web backend
 └── README.md
 ```
 
@@ -65,8 +62,8 @@ dental-mtl-watermarking/
 
 ### 1. Kloning Repositori & Install Dependensi
 ```bash
-git clone https://github.com/USERNAME/dental-mtl-watermarking.git
-cd dental-mtl-watermarking
+git clone https://github.com/araapk/Dental-MTL-Watermarking.git
+cd Dental-MTL-Watermarking
 pip install -r requirements.txt
 ```
 
@@ -95,8 +92,15 @@ python src/dataset/02_augment_fractured_offline.py
 python src/watermarking/05_evaluate_watermark_impact.py
 ```
 
-### 5. Menjalankan Aplikasi Web Klinis (UAT & GPU Inference)
-```bash
-python server.py
-```
-Buka **`http://localhost:8000`** pada browser.
+### 5. Menjalankan Aplikasi Web Klinis (UAT Offline Lokal & Cloud)
+* **UAT Offline (Lokal + GPU):**
+  ```bash
+  python server.py
+  ```
+  Buka **`http://localhost:8000`** pada browser (`server.py` menyajikan frontend React `web/dist/` sekaligus API PyTorch & watermarking).
+* **Rebuild Frontend (jika mengubah `web/src/`):**
+  ```bash
+  cd web
+  npm install
+  npm run build
+  ```
