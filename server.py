@@ -24,7 +24,21 @@ if str(SRC_DIR) not in sys.path:
 
 import config
 from models.mtl_models import get_mtl_model
-from dataset.dataloader import val_test_transform
+from dataset.dataloader import val_test_transform, ModernDentalPreprocessing
+from torchvision import transforms
+
+# Preprocessing untuk model yang dilatih dengan CLAHE (optimizer berakhiran "_clahe", mis. "lion_clahe").
+# Sama dengan val_test_transform, hanya CLAHE dipaksa aktif seperti saat training/evaluasi --clahe.
+clahe_transform = transforms.Compose([
+    ModernDentalPreprocessing(config.img_size, use_clahe=True),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+])
+
+
+def pilih_transform(optimizer_name: str):
+    """Model *_clahe memakai input CLAHE; model lain memakai preprocessing biasa (CLAHE mati)."""
+    return clahe_transform if (optimizer_name or "").lower().strip().endswith("_clahe") else val_test_transform
 from watermarking.difference_expansion import embed_de, extract_and_restore_de, calculate_psnr, calculate_ssim
 from watermarking.aes_cipher import encrypt_payload, decrypt_payload, build_consistent_metadata
 
@@ -106,16 +120,12 @@ def get_loaded_model(model_name: str, optimizer_name: str = "sam"):
     if cache_key in LOADED_MODELS:
         return LOADED_MODELS[cache_key]
     
+    # Hanya bobot milik optimizer yang diminta. Tidak ada fallback ke optimizer lain,
+    # supaya hasil yang tampil di web tidak diam-diam berasal dari model yang berbeda.
     candidates = [
         config.models_dir / opt_name / f"{model_name}_best_model.pth",
         config.models_dir / f"{model_name}_{opt_name}_best_model.pth",
-        config.models_dir / "sam" / f"{model_name}_best_model.pth",
-        config.models_dir / f"{model_name}_best_model.pth",
-        config.models_dir / f"mtl_{model_name}_best.pth",
-        config.models_dir / f"{model_name}_best.pth"
     ]
-    for opt in ["sam", "asam", "lion", "radam", "adamw"]:
-        candidates.append(config.models_dir / opt / f"{model_name}_best_model.pth")
     weights_path = None
     for c in candidates:
         if c.exists():
@@ -342,8 +352,8 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
         t_start = time.time()
         try:
             req_data = json.loads(post_body.decode("utf-8"))
-            model_key = req_data.get("model", "ensemble_best2").lower()
-            optimizer_key = req_data.get("optimizer", "sam").lower()
+            model_key = req_data.get("model", "resnet50").lower()
+            optimizer_key = req_data.get("optimizer", "lion_clahe").lower()
             img_b64 = req_data.get("image", "")
             payload_size = int(req_data.get("payload", 256))
             patient_meta = req_data.get("metadata", {})
@@ -358,7 +368,7 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
             pil_image = Image.open(io.BytesIO(img_bytes)).convert("RGB")
             
             # Preprocessing sesuai pipeline: 224x448, Normalisasi ImageNet
-            tensor_img = val_test_transform(pil_image).unsqueeze(0).to(DEVICE)
+            tensor_img = pilih_transform(optimizer_key)(pil_image).unsqueeze(0).to(DEVICE)
 
             # INFERENSI PYTORCH CUDA (SAMA PERSIS DENGAN compare_models.py)
             t_infer_start = time.time()
@@ -460,7 +470,7 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
             # Uji Pengaruh Watermarking Langsung ke Model (Inferensi Citra Ter-watermark)
             try:
                 wm_pil = Image.fromarray(wm_img).convert("RGB")
-                tensor_wm = val_test_transform(wm_pil).unsqueeze(0).to(DEVICE)
+                tensor_wm = pilih_transform(optimizer_key)(wm_pil).unsqueeze(0).to(DEVICE)
                 prob_wm_bin, probs_wm_multi = run_model_inference(tensor_wm, model_key, optimizer_key)
                 
                 top1_wm_idx = int(np.argmax(probs_wm_multi))
@@ -552,7 +562,7 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
                 "engine": f"PyTorch Live ({DEVICE})",
                 "model": model_key.upper(),
                 "ensemble_pair": list(resolve_ensemble_pair(optimizer_key)) if model_key == "ensemble_best2" else None,
-                "optimizer": optimizer_key.upper(),
+                "optimizer": optimizer_key.upper().replace("_CLAHE", " + CLAHE"),
                 "device": f"{DEVICE} ({GPU_NAME})",
                 "task1": {
                     "status": status_t1,

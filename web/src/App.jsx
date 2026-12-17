@@ -606,7 +606,6 @@ const DentalRadiographCanvas = ({
       {/* Header Info Radiologis Rontgen */}
       <div className="flex justify-between items-start text-[10px] text-slate-400 font-mono tracking-wider z-10">
         <div>
-          <p className="font-bold text-slate-200">RSGM NALA HUSADA - RADIOLOGY</p>
           <p>OPG DENTAL PANORAMIC 224x448</p>
           <p>WL: 2188 WW: 3980</p>
         </div>
@@ -708,7 +707,7 @@ export default function App() {
   const [patientRM, setPatientRM] = useState("RM-924810");
   const [patientAge, setPatientAge] = useState(45);
   const [patientGender, setPatientGender] = useState("L");
-  const [patientFaskes, setPatientFaskes] = useState("RSGM Nala Husada");
+  const [patientFaskes, setPatientFaskes] = useState("");
   const [patientPoli, setPatientPoli] = useState("Konservasi Gigi (Sp.KG)");
   const [patientDx, setPatientDx] = useState("Evaluasi OPG Digital");
   const [patientDpjp, setPatientDpjp] = useState("drg. Hafara Firdausi, Sp.KG");
@@ -722,8 +721,9 @@ export default function App() {
   const [customClinicalNotes, setCustomClinicalNotes] = useState("Pemeriksaan skrining berkala");
 
   // State Optimizer, Model MTL & Kapasitas Payload (selected pada konfigurasi terbaik: SAM + Ensemble)
-  const [selectedOptimizer, setSelectedOptimizer] = useState("sam");
-  const [selectedModel, setSelectedModel] = useState("ensemble_best2");
+  // Bawaan = model terbaik pada data uji 70:15:15: ResNet-50 + Lion + CLAHE (F1 makro Task 2 41,26%)
+  const [selectedOptimizer, setSelectedOptimizer] = useState("lion_clahe");
+  const [selectedModel, setSelectedModel] = useState("resnet50");
   const [payloadSize, setPayloadSize] = useState(64);
   const [showModelSettings, setShowModelSettings] = useState(false);
   const [metadataErrors, setMetadataErrors] = useState({});
@@ -840,9 +840,12 @@ export default function App() {
   // Format label arsitektur model yang mudah dibaca klinisi
   const formatModelLabel = (modelKey) => {
     const key = String(modelKey || "").toLowerCase();
-    if (key === "ensemble_best2") return "ENSEMBLE (CONVNEXT_TINY + RESNET50)";
+    if (key === "ensemble_best2") return "ENSEMBLE 2 MODEL";
     return key.toUpperCase();
   };
+
+  // Format label optimizer, mis. "lion_clahe" -> "LION + CLAHE"
+  const formatOptimizerLabel = (optKey) => String(optKey || "").toUpperCase().replace("_CLAHE", " + CLAHE");
 
   // Ambil identitas pasien sesuai field metadata yang ikut disisipkan pada tingkat payload terpilih
   const buildPatientSnapshot = () => {
@@ -933,7 +936,7 @@ export default function App() {
         rm: patientRM || "RM-924810",
         jk: patientGender || "L",
         usia: Number(patientAge) || 45,
-        faskes: patientFaskes || "RSGM Nala Husada",
+        faskes: patientFaskes || "-",
         poli: patientPoli || "Konservasi Gigi (Sp.KG)",
         dx: patientDx || "Evaluasi OPG Digital"
       });
@@ -944,7 +947,7 @@ export default function App() {
         rm: patientRM || "RM-924810",
         jk: patientGender || "L",
         usia: Number(patientAge) || 45,
-        faskes: patientFaskes || "RSGM Nala Husada",
+        faskes: patientFaskes || "-",
         poli: patientPoli || "Konservasi Gigi (Sp.KG)",
         dx: patientDx || "Evaluasi OPG Digital",
         dpjp: patientDpjp || "drg. Hafara Firdausi, Sp.KG",
@@ -957,7 +960,7 @@ export default function App() {
       rm: patientRM || "RM-924810",
       jk: patientGender || "L",
       usia: Number(patientAge) || 45,
-      faskes: patientFaskes || "RSGM Nala Husada",
+      faskes: patientFaskes || "-",
       poli: patientPoli || "Konservasi Gigi (Sp.KG)",
       dx: patientDx || "Evaluasi OPG Digital",
       dpjp: patientDpjp || "drg. Hafara Firdausi, Sp.KG",
@@ -1002,7 +1005,7 @@ export default function App() {
     if (analysisResult) {
       setAnalysisResult(prev => ({
         ...prev,
-        optimizer: optKey.toUpperCase()
+        optimizer: formatOptimizerLabel(optKey)
       }));
     }
   };
@@ -1014,7 +1017,7 @@ export default function App() {
       setAnalysisResult(prev => ({
         ...prev,
         model: formatModelLabel(modelKey),
-        optimizer: selectedOptimizer.toUpperCase()
+        optimizer: formatOptimizerLabel(selectedOptimizer)
       }));
     }
   };
@@ -1227,7 +1230,7 @@ export default function App() {
             rm: payloadSize >= 256 ? patientRM : "-",
             gender: payloadSize >= 256 ? patientGender : "-",
             model: formatModelLabel(selectedModel),
-            optimizer: selectedOptimizer.toUpperCase(),
+            optimizer: formatOptimizerLabel(selectedOptimizer),
             payload: payloadSize,
             psnr: wmPsnr,
             ssim: sData.watermark ? sData.watermark.ssim : computedSsim,
@@ -1314,7 +1317,7 @@ export default function App() {
         rm: payloadSize >= 256 ? patientRM : "-",
         gender: payloadSize >= 256 ? patientGender : "-",
         model: formatModelLabel(selectedModel),
-        optimizer: selectedOptimizer.toUpperCase(),
+        optimizer: formatOptimizerLabel(selectedOptimizer),
         payload: payloadSize,
         psnr: computedPsnr,
         ssim: computedSsim,
@@ -1629,7 +1632,7 @@ export default function App() {
                 </div>
                 <h4 className="font-semibold text-slate-900 dark:text-white text-sm">Distribusi Top-1 s/d Top-6 &amp; Confidence</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Menampilkan urutan probabilitas 6 kondisi gigi beserta Confidence Score berbasis entropi dan margin kelas sebagai bahan verifikasi klinis.
+                  Menampilkan urutan probabilitas 6 kondisi gigi beserta tingkat keyakinan model dan selisih dua tebakan teratas sebagai bahan verifikasi klinis.
                 </p>
               </div>
               <div className="p-5 rounded-xl border border-slate-200/80 border-t-2 border-t-emerald-600 dark:border-slate-800 dark:border-t-emerald-500 bg-white dark:bg-slate-900 hover:-translate-y-1 hover:shadow-md transition-all duration-300 space-y-2.5">
@@ -1945,7 +1948,7 @@ export default function App() {
                       Pengaturan Optimizer, Arsitektur &amp; Payload
                     </span>
                     <span className="text-[10px] font-mono text-sky-600 dark:text-sky-400 truncate block mt-0.5">
-                      {selectedOptimizer.toUpperCase()} &bull; {formatModelLabel(selectedModel)} &bull; {payloadSize}-bit
+                      {formatOptimizerLabel(selectedOptimizer)} &bull; {formatModelLabel(selectedModel)} &bull; {payloadSize}-bit
                     </span>
                   </div>
                   <span className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
@@ -1967,11 +1970,8 @@ export default function App() {
                         onChange={(e) => handleOptimizerChange(e.target.value)}
                         className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium"
                       >
-                        <option value="sam">SAM (Sharpness-Aware Minimization) — Terbaik</option>
-                        <option value="asam">ASAM (Adaptive SAM)</option>
-                        <option value="lion">LION (EvoLved Sign Momentum)</option>
-                        <option value="radam">RADAM (Rectified Adam)</option>
-                        <option value="adamw">ADAMW (Decoupled Weight Decay)</option>
+                        <option value="lion_clahe">LION + CLAHE — Terbaik</option>
+                        <option value="sam">SAM (tanpa CLAHE)</option>
                       </select>
                     </div>
 
@@ -1984,9 +1984,9 @@ export default function App() {
                         onChange={(e) => handleModelChange(e.target.value)}
                         className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium"
                       >
-                        <option value="ensemble_best2">ENSEMBLE (CONVNEXT_TINY + RESNET50) — Terbaik</option>
+                        <option value="resnet50">RESNET50 (24.56M Params) — Terbaik</option>
+                        <option value="ensemble_best2">ENSEMBLE 2 MODEL (pasangan terbaik per optimizer)</option>
                         <option value="convnext_tiny">CONVNEXT_TINY (28.26M Params)</option>
-                        <option value="resnet50">RESNET50 (24.56M Params)</option>
                         <option value="convnext_femto">CONVNEXT_FEMTO (5.05M Params)</option>
                         <option value="vgg16">VGG16 (14.99M Params)</option>
                         <option value="convnext_atto">CONVNEXT_ATTO (3.55M Params)</option>
@@ -2154,7 +2154,7 @@ export default function App() {
                             ? 'border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/50 text-slate-400 cursor-not-allowed opacity-60'
                             : metadataErrors.faskes ? 'border-rose-500 bg-white dark:bg-slate-800' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800'
                         }`}
-                        placeholder="RSGM Nala Husada"
+                        placeholder="Nama klinik / rumah sakit"
                       />
                     </div>
                     <div>
@@ -2638,7 +2638,7 @@ export default function App() {
                         {analysisResult.task2.confidenceScore ?? '-'}%
                       </span>
                       <span className="block text-[9px] text-slate-400 mt-0.5">
-                        Kepastian entropi: (1 &minus; H(p)/ln 6)
+                        Seberapa yakin model pada satu jawaban
                       </span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">

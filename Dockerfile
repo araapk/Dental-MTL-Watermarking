@@ -22,6 +22,9 @@ COPY --chown=user:user src/ ./src/
 COPY --chown=user:user web/dist/ ./web/dist/
 COPY --chown=user:user outputs/reports/sam/ensemble_best.json ./outputs/reports/sam/ensemble_best.json
 COPY --chown=user:user outputs/models/sam/ ./outputs/models/sam/
+# Model bawaan web: ResNet-50 + Lion + CLAHE (terbaik pada data uji 70:15:15), beserta pasangan ensemble-nya
+COPY --chown=user:user outputs/reports/lion_clahe/ensemble_best.json ./outputs/reports/lion_clahe/ensemble_best.json
+COPY --chown=user:user outputs/models/lion_clahe/ ./outputs/models/lion_clahe/
 # Bobot YOLO untuk kotak deteksi di web: nomor gigi FDI dan temuan restorasi/kelainan
 COPY --chown=user:user outputs/yolo_regio/yolo12s/weights/best.pt ./outputs/yolo_regio/yolo12s/weights/best.pt
 COPY --chown=user:user outputs/yolo_restorasi/yolo11s/weights/best.pt ./outputs/yolo_restorasi/yolo11s/weights/best.pt
