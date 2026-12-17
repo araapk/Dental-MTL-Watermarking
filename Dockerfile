@@ -22,6 +22,12 @@ COPY --chown=user:user src/ ./src/
 COPY --chown=user:user web/dist/ ./web/dist/
 COPY --chown=user:user outputs/reports/sam/ensemble_best.json ./outputs/reports/sam/ensemble_best.json
 COPY --chown=user:user outputs/models/sam/ ./outputs/models/sam/
+# Bobot YOLO untuk kotak deteksi di web: nomor gigi FDI dan temuan restorasi/kelainan
+COPY --chown=user:user outputs/yolo_regio/yolo12s/weights/best.pt ./outputs/yolo_regio/yolo12s/weights/best.pt
+COPY --chown=user:user outputs/yolo_restorasi/yolo11s/weights/best.pt ./outputs/yolo_restorasi/yolo11s/weights/best.pt
+# Detektor 6 kelas kondisi gigi: YOLOv8s (mAP50 validasi tertinggi, dipilih otomatis oleh src/yolo_web.py)
+COPY --chown=user:user outputs/yolo_penyakit/yolov8s/weights/best.pt ./outputs/yolo_penyakit/yolov8s/weights/best.pt
+COPY --chown=user:user outputs/yolo_penyakit/yolov8s/hasil.json ./outputs/yolo_penyakit/yolov8s/hasil.json
 
 RUN mkdir -p /app/outputs/reports && chown -R user:user /app
 

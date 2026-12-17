@@ -25,8 +25,8 @@ if str(SRC_DIR) not in sys.path:
 import config
 from models.mtl_models import get_mtl_model
 from dataset.dataloader import val_test_transform
-from watermarking.difference_expansion import embed_de, calculate_psnr, calculate_ssim
-from watermarking.aes_cipher import encrypt_payload, build_consistent_metadata
+from watermarking.difference_expansion import embed_de, extract_and_restore_de, calculate_psnr, calculate_ssim
+from watermarking.aes_cipher import encrypt_payload, decrypt_payload, build_consistent_metadata
 
 # Setup GPU CUDA
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -407,7 +407,7 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
                 secret_str = custom_text
                 c_bytes = custom_text.encode('utf-8')
                 calc_bits = max(64, len(c_bytes) * 8)
-                cipher_bits, ciphertext, _ = encrypt_payload(payload_bits=calc_bits, custom_text=custom_text)
+                cipher_bits, ciphertext, plain_used = encrypt_payload(payload_bits=calc_bits, custom_text=custom_text)
                 payload_size = len(cipher_bits)
             else:
                 plaintext_bytes = build_consistent_metadata(
@@ -430,7 +430,7 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
                     catatan=str(patient_meta.get("catatan", "Pemeriksaan skrining berkala")),
                 )
                 secret_str = plaintext_bytes.decode('utf-8', errors='ignore')
-                cipher_bits, ciphertext, _ = encrypt_payload(payload_bits=payload_size, custom_text=plaintext_bytes)
+                cipher_bits, ciphertext, plain_used = encrypt_payload(payload_bits=payload_size, custom_text=plaintext_bytes)
 
             # Penyisipan Digital Watermarking (Difference Expansion)
             try:
@@ -438,7 +438,19 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
                 calc_psnr = round(calculate_psnr(gray_np, wm_img), 2)
                 calc_ssim = round(calculate_ssim(gray_np, wm_img), 6)
                 calc_mse = round(float(np.mean((gray_np.astype(float) - wm_img.astype(float)) ** 2)), 4)
+
+                # Verifikasi nyata: ekstraksi bit, pemulihan citra, dan dekripsi payload
+                extracted_bits, restored_img = extract_and_restore_de(wm_img, mod_pairs)
+                bit_errors = sum(int(a) != int(b) for a, b in zip(extracted_bits, cipher_bits))
+                calc_ber = round(bit_errors / max(1, len(cipher_bits)) * 100.0, 4)
+                is_restored = bool(np.array_equal(restored_img, gray_np))
+                decrypted_text = decrypt_payload(extracted_bits)
+                is_decrypt_ok = decrypted_text == bytes(plain_used).decode("utf-8", errors="ignore")
+                mod_pairs = len(mod_pairs)
             except Exception:
+                calc_ber = None
+                is_restored = None
+                is_decrypt_ok = None
                 calc_psnr = 81.44 if payload_size <= 64 else (73.76 if payload_size <= 256 else (67.63 if payload_size <= 1024 else 58.40))
                 calc_ssim = 1.000000 if payload_size <= 256 else (0.999999 if payload_size <= 1024 else 0.999850)
                 calc_mse = round(65025.0 / (10.0 ** (calc_psnr / 10.0)), 4)
@@ -475,11 +487,27 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
                 is_class_identical = True
                 wm_b64 = None
 
+            # Deteksi YOLO (kotak gigi bernomor FDI + temuan) pada citra resolusi lebih tinggi bila dikirim web
+            t_yolo_start = time.time()
+            yolo_result = None
+            if req_data.get("yolo", True):
+                try:
+                    import yolo_web
+                    full_b64 = str(req_data.get("image_full") or "")
+                    if "," in full_b64:
+                        full_b64 = full_b64.split(",", 1)[1]
+                    yolo_img = Image.open(io.BytesIO(base64.b64decode(full_b64))).convert("RGB") if full_b64 else pil_image
+                    yolo_result = yolo_web.dari_pil(yolo_img)
+                    yolo_result["resolusi"] = list(yolo_img.size)
+                except Exception as e:
+                    yolo_result = {"error": str(e)}
+            yolo_ms = round((time.time() - t_yolo_start) * 1000, 1)
+
             # Hitung delta pengaruh watermarking secara langsung dari citra yang dianalisis (tanpa nilai paten/statis)
             delta_acc_t1 = 0.0 if status_t1 == status_wm_t1 else -100.0
             delta_acc_t2 = 0.0 if top1_name == top1_wm_name else -100.0
 
-            wm_ms = round((time.time() - t_wm_start) * 1000, 1)
+            wm_ms = round((time.time() - t_wm_start) * 1000 - yolo_ms, 1)
             total_ms = round((time.time() - t_start) * 1000, 1)
 
             # Temuan & Rekomendasi Klinis Sesuai Kelas Riil
@@ -564,15 +592,19 @@ class GPUInferenceHandler(BaseHTTPRequestHandler):
                     "post_wm_status_t1": status_wm_t1,
                     "post_wm_confidence_t1": conf_wm_t1,
                     "watermarked_b64": wm_b64,
-                    "ber": "0.00% (Lossless)"
+                    "ber": calc_ber,
+                    "is_restored": is_restored,
+                    "is_decrypt_ok": is_decrypt_ok
                 },
                 "findings": notes['findings'],
                 "interpretation": notes['interpretation'],
                 "recommendation": notes['recommendation'],
+                "yolo": yolo_result,
                 "qos": {
                     "total_ms": total_ms,
                     "infer_ms": infer_ms,
-                    "wm_ms": wm_ms
+                    "wm_ms": wm_ms,
+                    "yolo_ms": yolo_ms
                 }
             }
 

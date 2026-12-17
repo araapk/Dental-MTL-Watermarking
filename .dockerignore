@@ -7,6 +7,8 @@ data_splits/
 data_splits_40_10_50/
 outputs_40_10_50/
 outputs/figures/
+validasi_dataset/
+data/
 *.zip
 __pycache__/
 *.pyc

@@ -20,6 +20,8 @@ outputs/reports/validasi_uat_skala_1_5.csv
 outputs_40_10_50/models/**/*.pth
 outputs_40_10_50/figures/
 outputs_40_10_50/reports/validasi_uat_skala_1_5.csv
+# Gambar batch/contoh YOLO (berat dan berisi citra dataset); metrik json/csv/png tetap di-push
+outputs/yolo_*/**/*.jpg
 *.pth
 *.pt
 *.h5

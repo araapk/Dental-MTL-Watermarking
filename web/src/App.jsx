@@ -142,8 +142,456 @@ const CLINICAL_KNOWLEDGE_BASE = [
   }
 ];
 
+// Profil klinis tiap kelas Task 2 sebagai dasar penyusunan laporan otomatis
+const CLASS_PROFILE = {
+  "Healthy Teeth": {
+    pola: "tidak menunjukkan pola kelainan radiografis yang dominan",
+    risiko: "",
+    tindakan: "Pertahankan kebersihan rongga mulut dan lakukan kontrol serta radiograf berkala setiap 6 bulan.",
+    rujukan: "Dokter gigi umum",
+    urgensi: "RENDAH"
+  },
+  "Caries": {
+    pola: "menunjukkan area radiolusen pada mahkota gigi yang konsisten dengan karies",
+    risiko: "Karies yang tidak ditangani dapat meluas hingga pulpa dan menimbulkan nyeri atau infeksi.",
+    tindakan: "Pemeriksaan klinis untuk menentukan kedalaman karies, dilanjutkan restorasi (penambalan) atau perawatan saluran akar bila telah mencapai pulpa.",
+    rujukan: "Dokter gigi / Sp.KG (Konservasi Gigi)",
+    urgensi: "SEDANG"
+  },
+  "Impacted teeth": {
+    pola: "menunjukkan gigi yang tidak erupsi sempurna atau tertahan di dalam tulang rahang, konsisten dengan gigi impaksi",
+    risiko: "Gigi impaksi berisiko menimbulkan perikoronitis, karies, atau resorpsi akar pada gigi di sebelahnya.",
+    tindakan: "Evaluasi klinis posisi dan angulasi gigi; pertimbangkan odontektomi bila bergejala atau berisiko merusak gigi tetangga.",
+    rujukan: "Sp.BM (Bedah Mulut dan Maksilofasial)",
+    urgensi: "SEDANG"
+  },
+  "BDC-BDR": {
+    pola: "menunjukkan kerusakan mahkota yang luas hingga menyisakan sisa akar (BDC/BDR)",
+    risiko: "Sisa akar yang dibiarkan dapat menjadi fokus infeksi.",
+    tindakan: "Evaluasi klinis untuk pencabutan sisa akar atau restorasi pasak-mahkota, dilanjutkan perencanaan gigi tiruan.",
+    rujukan: "Sp.BM / Sp.Pros (Prostodonsia)",
+    urgensi: "SEDANG"
+  },
+  "Infection": {
+    pola: "menunjukkan area radiolusen di sekitar ujung akar yang konsisten dengan infeksi periapikal",
+    risiko: "Infeksi dapat menyebar ke tulang penyangga dan jaringan sekitarnya bila tidak segera ditangani.",
+    tindakan: "Pemeriksaan klinis dan uji vitalitas gigi; penanganan dengan perawatan saluran akar atau pencabutan, disertai antibiotik bila terdapat tanda penyebaran infeksi.",
+    rujukan: "Sp.KG (Konservasi Gigi)",
+    urgensi: "TINGGI"
+  },
+  "Fractured Teeth": {
+    pola: "menunjukkan garis diskontinuitas pada mahkota atau akar yang konsisten dengan fraktur gigi",
+    risiko: "Fraktur dapat melibatkan pulpa dan menimbulkan nyeri atau infeksi.",
+    tindakan: "Pemeriksaan klinis segera untuk menilai luas fraktur; tindakan berupa splinting, restorasi, atau pencabutan sesuai kondisi.",
+    rujukan: "Sp.KG / Sp.BM",
+    urgensi: "TINGGI"
+  }
+};
+
+const URGENCY_LABEL = {
+  TINGGI: "Segera Periksakan ke Dokter Gigi",
+  SEDANG: "Perlu Pemeriksaan Lanjutan Dokter Gigi",
+  RENDAH: "Kontrol Rutin"
+};
+
+// Susun urgensi, temuan, interpretasi, dan rekomendasi otomatis dari hasil Task 1 & Task 2
+const buildClinicalReport = (task1, task2) => {
+  const top1 = task2.primary;
+  const top2 = task2.top2;
+  const p1 = task2.probability ?? task2.confidence;
+  const p2 = task2.top2_confidence;
+  const pT1 = task1.probability ?? task1.confidence;
+  const cs = task2.confidenceScore;
+  const margin = task2.margin ?? Math.max(0, p1 - p2);
+  const level = task2.confidenceLevel || "Sedang";
+  const prof = CLASS_PROFILE[top1] || CLASS_PROFILE["Caries"];
+  const prof2 = CLASS_PROFILE[top2];
+
+  const t1Sakit = task1.status === "SAKIT";
+  const t2Sehat = top1 === "Healthy Teeth";
+  const inconsistent = t1Sakit === t2Sehat;
+  const ambiguous = level === "Rendah" || margin < 10;
+
+  // Urgensi: berdasarkan kelas Top-1; hasil yang tidak sejalan antar-task minimal SEDANG
+  let urgency = prof.urgensi;
+  if (inconsistent) urgency = "SEDANG";
+  else if (!t1Sakit && t2Sehat) urgency = "RENDAH";
+  // Bila diferensial (Top-2) adalah kelas berurgensi tinggi dan peluangnya berdekatan, naikkan urgensi
+  const escalated = t1Sakit && ambiguous && prof2 && prof2.urgensi === "TINGGI" && urgency !== "TINGGI";
+  if (escalated) urgency = "TINGGI";
+
+  const findings =
+    `Task 1 mengklasifikasikan citra sebagai ${task1.status} (peluang ${pT1}%). ` +
+    `Task 2 memprediksi ${top1} sebagai kelas paling mungkin (${p1}%) dengan diagnosis banding ${top2} (${p2}%). ` +
+    `Pola citra ${prof.pola}.`;
+
+  const levelText = {
+    Tinggi: "tinggi",
+    Sedang: "sedang",
+    Rendah: "rendah"
+  }[level] || "sedang";
+
+  let interpretation = `Tingkat kepastian model ${levelText} (Confidence Score ${cs}%, margin Top-1 vs Top-2 ${margin}%). `;
+  if (ambiguous) {
+    interpretation += `Peluang ${top1} dan ${top2} berdekatan sehingga kedua kemungkinan perlu dipertimbangkan. `;
+  }
+  if (escalated) {
+    interpretation += `Urgensi dinaikkan menjadi TINGGI karena diagnosis banding (${top2}) merupakan kondisi yang perlu penanganan segera. `;
+  }
+  if (inconsistent) {
+    interpretation += t1Sakit
+      ? `Task 1 menyatakan SAKIT, namun Task 2 cenderung ke Healthy Teeth; kemungkinan kelainan bersifat ringan atau tidak khas. `
+      : `Task 1 menyatakan SEHAT, namun Task 2 cenderung ke ${top1}; hasil kedua task tidak sejalan. `;
+  }
+  interpretation += prof.risiko || (t2Sehat && !inconsistent ? "Tidak terindikasi kelainan patologis yang memerlukan tindakan segera." : "");
+
+  let recommendation = prof.tindakan + ` Rujukan: ${prof.rujukan}.`;
+  if (ambiguous && top2 && top2 !== top1) {
+    recommendation += ` Disarankan pemeriksaan klinis dan radiograf periapikal untuk membedakan ${top1} dengan ${top2}.`;
+  }
+  if (inconsistent) {
+    recommendation += " Lakukan pemeriksaan klinis langsung untuk memastikan kondisi pasien.";
+  }
+
+  return {
+    urgency,
+    urgencyLabel: URGENCY_LABEL[urgency],
+    findings,
+    interpretation: interpretation.trim(),
+    recommendation
+  };
+};
+
+// Susun penilaian watermarking otomatis dari PSNR, SSIM, BER, dan hasil verifikasi server
+const buildWatermarkReport = (result) => {
+  const psnr = Number(result.psnr);
+  const ssim = Number(result.ssim);
+  const ber = result.ber === null || result.ber === undefined ? null : Number(result.ber);
+  const verified = ber !== null;
+  const lossless = verified && ber === 0 && result.isRestored === true && result.isDecryptOk === true;
+
+  const psnrNote =
+    psnr >= 50 ? "Sangat baik — perubahan piksel tidak kasat mata (> 50 dB)"
+    : psnr >= 40 ? "Baik — di atas ambang kualitas citra medis 40 dB"
+    : psnr >= 30 ? "Cukup — di bawah ambang 40 dB, distorsi mulai terlihat"
+    : "Rendah — distorsi citra terlihat jelas";
+
+  const ssimNote =
+    ssim >= 0.99999 ? "Struktur citra identik dengan citra asli"
+    : ssim >= 0.999 ? "Struktur citra praktis identik (selisih < 0,1%)"
+    : ssim >= 0.99 ? "Struktur citra sangat mirip dengan citra asli"
+    : ssim >= 0.95 ? "Struktur citra mirip, terdapat sedikit perubahan"
+    : "Struktur citra berubah cukup signifikan";
+
+  const badge = !verified ? "BELUM DIVERIFIKASI" : lossless ? "TERVERIFIKASI LOSSLESS" : "VERIFIKASI GAGAL";
+
+  const berText = !verified
+    ? "Tidak diuji (server offline)"
+    : `${ber.toFixed(2)}% ${ber === 0 ? "— seluruh bit terekstraksi benar" : "— terdapat bit yang salah"}`;
+
+  const restoreText = !verified
+    ? "Tidak diuji (server offline)"
+    : `${result.isRestored ? "Citra asli pulih identik (reversible)" : "Citra asli tidak pulih sempurna"}; ${result.isDecryptOk ? "metadata berhasil didekripsi" : "metadata gagal didekripsi"}`;
+
+  const dAcc = Number(result.deltaAccuracyT2Num || 0) === 0 && Number(result.deltaAccuracyT1Num || 0) === 0;
+  const conclusion =
+    `Penyisipan payload ${result.payload} bit menghasilkan PSNR ${result.psnr} dB (${psnr >= 40 ? "di atas" : "di bawah"} ambang 40 dB) dan SSIM ${result.ssim}. ` +
+    (verified
+      ? (lossless
+          ? "Watermark berhasil diekstraksi tanpa kesalahan bit (BER 0%), citra asli dapat dipulihkan identik, dan metadata pasien berhasil didekripsi. "
+          : "Verifikasi ekstraksi/pemulihan tidak sepenuhnya berhasil, sehingga integritas citra perlu diperiksa ulang. ")
+      : "Verifikasi ekstraksi belum dilakukan karena server tidak aktif. ") +
+    (dAcc
+      ? `Prediksi model ${result.model} tidak berubah setelah penyisipan watermark (Task 1 dan Task 2 tetap sama).`
+      : `Prediksi model ${result.model} berubah setelah penyisipan watermark (Δ Task 2: ${result.deltaAccuracyT2}, Δ Task 1: ${result.deltaAccuracyT1}), sehingga hasil perlu ditinjau ulang.`);
+
+  return { verified, lossless, badge, psnrNote, ssimNote, berText, restoreText, conclusion };
+};
+
+// Tempelkan laporan klinis, penilaian watermark, dan identitas pasien ke objek hasil analisis
+const applyClinicalReport = (result, patientMeta) => {
+  const report = buildClinicalReport(result.task1, result.task2);
+  result.task1 = { ...result.task1, urgency: report.urgency };
+  result.urgencyLabel = report.urgencyLabel;
+  result.findings = report.findings;
+  result.interpretation = report.interpretation;
+  result.recommendation = report.recommendation;
+  result.wmReport = buildWatermarkReport(result);
+  if (patientMeta) result.patientMeta = patientMeta;
+  return result;
+};
+
+const URGENCY_PRINT_STYLE = {
+  TINGGI: { bg: "#fef2f2", border: "#fca5a5", text: "#b91c1c" },
+  SEDANG: { bg: "#fffbeb", border: "#fcd34d", text: "#b45309" },
+  RENDAH: { bg: "#ecfdf5", border: "#6ee7b7", text: "#047857" }
+};
+
+// Laporan cetak (A4): identitas pasien dari metadata, citra, dan hasil pre-diagnosis saja
+const PrintReport = ({ result }) => {
+  if (!result) return null;
+  const meta = result.patientMeta || [];
+  const urg = URGENCY_PRINT_STYLE[result.task1.urgency] || URGENCY_PRINT_STYLE.SEDANG;
+  const dist = [...(result.task2.distribution || [])].sort((a, b) => b.val - a.val);
+  const dpjp = meta.find((m) => m.key === "dpjp")?.value;
+  const faskes = meta.find((m) => m.key === "faskes")?.value;
+  const now = new Date();
+  const reportNo = `DS-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}-${String(now.getHours()).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}`;
+  const wm = result.wmReport || {};
+
+  const SectionTitle = ({ children }) => (
+    <h2 className="text-[11px] font-bold uppercase tracking-wider text-sky-800 border-b border-sky-200 pb-1 mb-2">{children}</h2>
+  );
+
+  const Img = ({ src, caption, sub }) => (
+    <figure className="m-0">
+      <div className="w-full aspect-[2/1] bg-black rounded overflow-hidden border border-slate-300 flex items-center justify-center">
+        {src
+          ? <img src={src} alt={caption} className="w-full h-full object-contain" />
+          : <span className="text-[10px] text-slate-400">Citra tidak tersedia</span>}
+      </div>
+      <figcaption className="mt-1 text-[10px] text-slate-700 text-center">
+        <strong>{caption}</strong>{sub ? <span className="text-slate-500"> — {sub}</span> : null}
+      </figcaption>
+    </figure>
+  );
+
+  return (
+    <div className="hidden print:block text-slate-900 bg-white text-[11px] leading-snug font-sans">
+      {/* Kop laporan */}
+      <div className="flex items-start justify-between border-b-2 border-sky-800 pb-2 mb-3">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-lg bg-sky-700 text-white flex items-center justify-center font-bold text-base">DS</div>
+          <div>
+            <div className="text-base font-bold text-sky-900 leading-tight">DentalScan</div>
+            <div className="text-[10px] text-slate-600">Laporan Pre-Diagnosis Radiograf Panoramik (OPG)</div>
+            {faskes && <div className="text-[10px] text-slate-600">{faskes}</div>}
+          </div>
+        </div>
+        <div className="text-right text-[10px] text-slate-600 leading-tight">
+          <div>No. Laporan: <strong className="text-slate-900 font-mono">{reportNo}</strong></div>
+          <div>Tanggal Pemeriksaan: <strong className="text-slate-900">{result.timestamp}</strong></div>
+          <div>Model: {result.model} [{result.optimizer}]</div>
+          {result.isOfflineFallback && <div className="text-amber-700 font-bold">MODE SIMULASI — BUKAN OUTPUT MODEL</div>}
+        </div>
+      </div>
+
+      {/* Identitas pasien dari metadata */}
+      <section className="mb-3 break-inside-avoid">
+        <SectionTitle>Identitas Pasien</SectionTitle>
+        <table className="w-full border-collapse">
+          <tbody>
+            {Array.from({ length: Math.ceil(meta.length / 2) }).map((_, r) => (
+              <tr key={r}>
+                {[meta[r * 2], meta[r * 2 + 1]].map((m, c) => (
+                  <React.Fragment key={c}>
+                    <td className="py-0.5 pr-2 text-slate-500 w-[17%] align-top">{m ? m.label : ""}</td>
+                    <td className="py-0.5 pr-4 font-semibold w-[33%] align-top">{m ? `: ${m.value}` : ""}</td>
+                  </React.Fragment>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-1 text-[9px] text-slate-500 italic">
+          Identitas di atas disisipkan ke dalam citra sebagai digital watermark terenkripsi AES-128 ({result.payload} bit).
+        </p>
+      </section>
+
+      {/* Citra */}
+      <section className="mb-3 break-inside-avoid">
+        <SectionTitle>Citra Radiograf</SectionTitle>
+        <div className="grid grid-cols-2 gap-3">
+          <Img src={result.customSrc} caption="Citra Asli" />
+          <Img src={result.watermarkedSrc || result.customSrc} caption="Citra Ber-Watermark" sub={`PSNR ${result.psnr} dB, SSIM ${result.ssim}`} />
+        </div>
+      </section>
+
+      {/* Hasil diagnosis */}
+      <section className="mb-3 break-inside-avoid">
+        <SectionTitle>Hasil Pre-Diagnosis AI (Multi-Task Learning)</SectionTitle>
+        <div className="grid grid-cols-3 gap-2 mb-2">
+          <div className="border border-slate-300 rounded p-2">
+            <div className="text-[9px] text-slate-500 uppercase">Task 1 — Status Gigi</div>
+            <div className={`text-sm font-bold ${result.task1.status === "SAKIT" ? "text-rose-700" : "text-emerald-700"}`}>{result.task1.status}</div>
+            <div className="text-[10px] text-slate-600">Peluang {result.task1.probability ?? result.task1.confidence}%</div>
+          </div>
+          <div className="border border-slate-300 rounded p-2">
+            <div className="text-[9px] text-slate-500 uppercase">Task 2 — Diagnosis Utama</div>
+            <div className="text-sm font-bold text-sky-800">{result.task2.primary}</div>
+            <div className="text-[10px] text-slate-600">Peluang {result.task2.probability ?? result.task2.confidence}% • Banding: {result.task2.top2} ({result.task2.top2_confidence}%)</div>
+          </div>
+          <div className="border border-slate-300 rounded p-2">
+            <div className="text-[9px] text-slate-500 uppercase">Tingkat Kepastian Model</div>
+            <div className="text-sm font-bold text-indigo-800">{result.task2.confidenceLevel} ({result.task2.confidenceScore}%)</div>
+            <div className="text-[10px] text-slate-600">Margin Top-1 vs Top-2: {result.task2.margin}%</div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <div className="text-[9px] text-slate-500 uppercase mb-1">Distribusi Peluang 6 Kelas</div>
+            {dist.map((d, i) => (
+              <div key={d.label} className="flex items-center gap-1.5 mb-0.5">
+                <span className="w-24 truncate">{i + 1}. {d.label}</span>
+                <div className="flex-1 h-2 bg-slate-200 rounded overflow-hidden">
+                  <div className="h-2" style={{ width: `${d.val}%`, background: i === 0 ? "#0369a1" : i === 1 ? "#6366f1" : "#94a3b8" }}></div>
+                </div>
+                <span className="w-10 text-right font-mono">{d.val}%</span>
+              </div>
+            ))}
+          </div>
+          <div className="rounded p-2 border" style={{ background: urg.bg, borderColor: urg.border, color: urg.text }}>
+            <div className="text-[9px] uppercase font-bold">Urgensi Klinis</div>
+            <div className="text-base font-bold">{result.task1.urgency}</div>
+            <div className="text-[10px] font-semibold">{result.urgencyLabel}</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-3 space-y-1.5 break-inside-avoid">
+        <SectionTitle>Uraian Hasil</SectionTitle>
+        <p><strong>Temuan:</strong> {result.findings}</p>
+        <p><strong>Interpretasi:</strong> {result.interpretation}</p>
+        <p><strong>Rekomendasi:</strong> {result.recommendation}</p>
+      </section>
+
+      {/* Integritas & tanda tangan */}
+      <div className="flex items-end justify-between gap-6 mt-4 break-inside-avoid">
+        <div className="text-[9px] text-slate-500 max-w-[60%] space-y-1">
+          <p>
+            <strong className="text-slate-700">Integritas citra:</strong> {wm.badge || "-"} • BER {wm.berText || "-"}.
+          </p>
+          <p className="italic">
+            Hasil pre-diagnosis ini merupakan alat bantu keputusan klinis berbasis kecerdasan buatan dan bukan pengganti diagnosis final dokter gigi yang berwenang.
+          </p>
+        </div>
+        <div className="text-center text-[10px] w-56">
+          <div>{now.toLocaleDateString("id-ID", { dateStyle: "long" })}</div>
+          <div>Dokter Pemeriksa,</div>
+          <div className="h-14"></div>
+          <div className="font-semibold border-t border-slate-500 pt-0.5">{dpjp || "(...................................)"}</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Warna kotak temuan YOLO per jenis
+const YOLO_JENIS_STYLE = {
+  kelainan: { stroke: "#ef4444", chip: "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-900", nama: "Kelainan" },
+  restorasi: { stroke: "#f59e0b", chip: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900", nama: "Restorasi" },
+  gigi_hilang: { stroke: "#a855f7", chip: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-900", nama: "Gigi hilang" },
+  sehat: { stroke: "#22c55e", chip: "bg-green-50 text-green-700 border-green-200 dark:bg-green-950/40 dark:text-green-300 dark:border-green-900", nama: "Gigi sehat" },
+  lainnya: { stroke: "#94a3b8", chip: "bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700", nama: "Lainnya" },
+};
+
+// Viewer lokalisasi YOLO: kotak gigi bernomor FDI dan kotak temuan di atas citra yang dianalisis
+const YoloOverlayViewer = ({ src, yolo, showTeeth, showFindings, onToggleTeeth, onToggleFindings }) => {
+  const [aktif, setAktif] = useState(null);
+  const [showSehat, setShowSehat] = useState(false);
+  if (!yolo) {
+    return (
+      <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs text-slate-500 dark:text-slate-400">
+        Hasil deteksi YOLO tidak tersedia untuk analisis ini (server belum mengirim kotak deteksi).
+      </div>
+    );
+  }
+  const gigi = yolo.gigi || [];
+  const semuaTemuan = (yolo.temuan || []).map((t, i) => ({ ...t, idx: i }));
+  const temuan = semuaTemuan.filter((t) => t.jenis !== "sehat");
+  const sehat = semuaTemuan.filter((t) => t.jenis === "sehat");
+  const enamKelas = Boolean(yolo.enam_kelas);
+  const W = 1000, H = 500;
+  const rect = (b) => ({ x: b[0] * W, y: b[1] * H, w: (b[2] - b[0]) * W, h: (b[3] - b[1]) * H });
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-3 text-xs">
+        <label className="inline-flex items-center gap-1.5 cursor-pointer text-slate-700 dark:text-slate-300">
+          <input type="checkbox" checked={showTeeth} onChange={(e) => onToggleTeeth(e.target.checked)} className="accent-sky-600" />
+          Nomor gigi FDI ({gigi.length} gigi)
+        </label>
+        <label className="inline-flex items-center gap-1.5 cursor-pointer text-slate-700 dark:text-slate-300">
+          <input type="checkbox" checked={showFindings} onChange={(e) => onToggleFindings(e.target.checked)} className="accent-red-600" />
+          {enamKelas ? "Temuan penyakit" : "Temuan restorasi/kelainan"} ({temuan.length})
+        </label>
+        {sehat.length > 0 && (
+          <label className="inline-flex items-center gap-1.5 cursor-pointer text-slate-700 dark:text-slate-300">
+            <input type="checkbox" checked={showSehat} onChange={(e) => setShowSehat(e.target.checked)} className="accent-green-600" />
+            Gigi sehat ({sehat.length})
+          </label>
+        )}
+        <span className="ml-auto text-[10.5px] text-slate-400 font-mono">
+          {yolo.model_fdi} (FDI) · {yolo.model_temuan} (temuan)
+        </span>
+      </div>
+
+      <div className="relative w-full aspect-[2/1] bg-black rounded-xl overflow-hidden border border-slate-700">
+        {src && <img src={src} alt="Radiograf dengan kotak deteksi YOLO" className="absolute inset-0 w-full h-full object-fill" />}
+        <svg className="absolute inset-0 w-full h-full" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+          {showTeeth && gigi.map((g) => {
+            const r = rect(g.box);
+            return (
+              <g key={`g-${g.fdi}`}>
+                <rect x={r.x} y={r.y} width={r.w} height={r.h} fill="none" stroke="#38bdf8" strokeWidth="1.2" opacity="0.75" />
+                <text x={r.x + r.w / 2} y={r.y + 11} textAnchor="middle" fontSize="11" fontWeight="700" fill="#e0f2fe" stroke="#0c4a6e" strokeWidth="2.5" paintOrder="stroke">{g.fdi}</text>
+                <title>{`Gigi ${g.fdi} (${Math.round(g.conf * 100)}%)`}</title>
+              </g>
+            );
+          })}
+          {[...(showSehat ? sehat : []), ...(showFindings ? temuan : [])].map((t) => {
+            const i = t.idx;
+            const r = rect(t.box);
+            const st = YOLO_JENIS_STYLE[t.jenis] || YOLO_JENIS_STYLE.lainnya;
+            const sorot = aktif === i;
+            return (
+              <g key={`t-${i}`} onMouseEnter={() => setAktif(i)} onMouseLeave={() => setAktif(null)}>
+                <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={sorot ? st.stroke : "none"} fillOpacity="0.18"
+                  stroke={st.stroke} strokeWidth={sorot ? 3.5 : 2.2} strokeDasharray={t.jenis === "gigi_hilang" ? "6 4" : undefined} />
+                <title>{`${t.label}${t.fdi ? ` · gigi ${t.fdi}` : ""} (${Math.round(t.conf * 100)}%)`}</title>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {temuan.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5">
+          {temuan.map((t) => {
+            const i = t.idx;
+            const st = YOLO_JENIS_STYLE[t.jenis] || YOLO_JENIS_STYLE.lainnya;
+            return (
+              <span key={`c-${i}`} onMouseEnter={() => setAktif(i)} onMouseLeave={() => setAktif(null)}
+                className={`px-2 py-0.5 rounded-full border text-[11px] cursor-default ${st.chip} ${aktif === i ? "ring-2 ring-offset-1 ring-sky-400" : ""}`}>
+                {t.label}{t.fdi ? ` · gigi ${t.fdi}` : ""} · {Math.round(t.conf * 100)}%
+              </span>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          {enamKelas ? "Detektor tidak menemukan penyakit" : "Detektor tidak menemukan restorasi atau kelainan"} di atas ambang keyakinan 40%.
+        </p>
+      )}
+
+      <div className="flex flex-wrap gap-3 text-[10.5px] text-slate-500 dark:text-slate-400">
+        <span><span className="inline-block w-3 h-2 mr-1 border-2 border-sky-400 align-middle"></span>Gigi + nomor FDI</span>
+        {(enamKelas ? ["kelainan", "sehat"] : ["kelainan", "restorasi", "gigi_hilang"]).map((j) => (
+          <span key={j}><span className="inline-block w-3 h-2 mr-1 border-2 align-middle" style={{ borderColor: YOLO_JENIS_STYLE[j].stroke }}></span>{YOLO_JENIS_STYLE[j].nama}</span>
+        ))}
+      </div>
+      <p className="text-[10.5px] leading-relaxed text-slate-400">
+        Kotak YOLO adalah alat bantu untuk melihat letak gigi dan temuan, bukan diagnosis. {enamKelas
+          ? "Detektor penyakit memakai 6 kelas yang sama dengan MTL, tetapi bisa meleset dan tidak selalu sejalan dengan klasifikasi MTL."
+          : "Detektor temuan dilatih pada dataset lain (Roboflow) sehingga bisa meleset dan tidak selalu sejalan dengan klasifikasi MTL."} Penilaian akhir tetap oleh dokter gigi.
+      </p>
+    </div>
+  );
+};
+
 // Helper visualisasi kanvas rontgen dengan presisi rasio 1:2 (224x448)
-const DentalRadiographCanvas = ({ 
+const DentalRadiographCanvas = ({
   type = "caries", 
   customSrc = null, 
   mode = "raw", 
@@ -286,6 +734,10 @@ export default function App() {
   const [isDragging, setIsDragging] = useState(false);
   const [preprocessingBadge, setPreprocessingBadge] = useState("Silakan unggah citra radiograf panoramik (OPG)");
   const fileInputRef = useRef(null);
+  // Potongan citra yang sama dengan resolusi lebih tinggi, khusus untuk deteksi YOLO
+  const fullImageRef = useRef(null);
+  const [showToothBoxes, setShowToothBoxes] = useState(true);
+  const [showFindingBoxes, setShowFindingBoxes] = useState(true);
 
   // State Navigasi Halaman (Landing Page vs Workspace Analisis)
   const [activePage, setActivePage] = useState("home");
@@ -388,8 +840,43 @@ export default function App() {
   // Format label arsitektur model yang mudah dibaca klinisi
   const formatModelLabel = (modelKey) => {
     const key = String(modelKey || "").toLowerCase();
-    if (key === "ensemble_best2") return "ENSEMBLE (CONVNEXT_TINY + VGG16)";
+    if (key === "ensemble_best2") return "ENSEMBLE (CONVNEXT_TINY + RESNET50)";
     return key.toUpperCase();
+  };
+
+  // Ambil identitas pasien sesuai field metadata yang ikut disisipkan pada tingkat payload terpilih
+  const buildPatientSnapshot = () => {
+    const fields = [
+      { key: "nama", label: "Nama Pasien", value: patientName, min: 64 },
+      { key: "rm", label: "No. RM", value: patientRM, min: 256 },
+      { key: "jk", label: "Jenis Kelamin", value: patientGender === "P" ? "Perempuan" : patientGender === "L" ? "Laki-laki" : patientGender, min: 256 },
+      { key: "usia", label: "Usia", value: patientAge !== "" && patientAge !== null ? `${patientAge} tahun` : "", min: 256 },
+      { key: "faskes", label: "Faskes", value: patientFaskes, min: 1024 },
+      { key: "poli", label: "Poli", value: patientPoli, min: 1024 },
+      { key: "dx", label: "Diagnosis Kerja", value: patientDx, min: 1024 },
+      { key: "dpjp", label: "DPJP", value: patientDpjp, min: 2048 },
+      { key: "keluhan", label: "Keluhan", value: patientKeluhan, min: 2048 },
+      { key: "tindakan", label: "Tindakan", value: patientTindakan, min: 2048 },
+      { key: "nik", label: "NIK", value: patientNik, min: 4096 },
+      { key: "alamat", label: "Alamat", value: patientAlamat, min: 4096 },
+      { key: "alergi", label: "Alergi", value: patientAlergi, min: 4096 },
+      { key: "temuan_opg", label: "Temuan OPG", value: patientTemuanOpg, min: 4096 },
+      { key: "resep", label: "Resep/Terapi", value: patientResep, min: 4096 },
+      { key: "catatan", label: "Catatan Klinis", value: customClinicalNotes, min: 4096 }
+    ];
+    return fields
+      .filter((f) => payloadSize >= f.min && String(f.value ?? "").trim() !== "")
+      .map(({ key, label, value }) => ({ key, label, value: String(value) }));
+  };
+
+  // Cetak PDF hanya bagian hasil analisis; mode gelap dimatikan sementara agar teks terbaca di kertas
+  const handlePrintResult = () => {
+    const wasDark = darkMode;
+    if (wasDark) setDarkMode(false);
+    setTimeout(() => {
+      window.print();
+      if (wasDark) setDarkMode(true);
+    }, 150);
   };
 
   // Hitung Confidence Score berbasis Normalized Shannon Entropy & Margin Top-1/Top-2
@@ -565,6 +1052,18 @@ export default function App() {
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 448, 224);
 
+        // Salinan potongan yang sama untuk YOLO (lebar maks 1600 px, rasio asli potongan dipertahankan)
+        const fullW = Math.min(sw, 1600);
+        const fullH = Math.round(fullW * sh / sw);
+        const fullCanvas = document.createElement("canvas");
+        fullCanvas.width = fullW;
+        fullCanvas.height = fullH;
+        const fctx = fullCanvas.getContext("2d");
+        fctx.imageSmoothingEnabled = true;
+        fctx.imageSmoothingQuality = "high";
+        fctx.drawImage(img, sx, sy, sw, sh, 0, 0, fullW, fullH);
+        fullImageRef.current = fullCanvas.toDataURL("image/jpeg", 0.92);
+
         // Ekstraksi fitur visual densitas pixel radiograf untuk auto-identifikasi fitur
         const imgData = ctx.getImageData(0, 0, 448, 224);
         let totalLum = 0;
@@ -663,6 +1162,8 @@ export default function App() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             image: activeImgSrc || null,
+            image_full: activeImgSrc ? fullImageRef.current : null,
+            yolo: true,
             model: selectedModel,
             optimizer: selectedOptimizer,
             payload: payloadSize,
@@ -731,7 +1232,9 @@ export default function App() {
             psnr: wmPsnr,
             ssim: sData.watermark ? sData.watermark.ssim : computedSsim,
             mse: wmMse,
-            ber: "0.00%",
+            ber: sWm.ber ?? null,
+            isRestored: sWm.is_restored ?? null,
+            isDecryptOk: sWm.is_decrypt_ok ?? null,
             deltaAccuracy: gpuDeltaAccT2,
             deltaAccuracyT1: gpuDeltaAccT1,
             deltaAccuracyT1Num: gpuDeltaAccT1Num,
@@ -767,6 +1270,7 @@ export default function App() {
             imageType: activeType,
             customSrc: activeImgSrc,
             watermarkedSrc: sWm.watermarked_b64 || activeImgSrc,
+            yolo: sData.yolo && !sData.yolo.error ? sData.yolo : null,
             qos: {
               totalTime: (sData.qos?.total_ms) || (inferenceTime + watermarkingTime + 18),
               aiInferenceTime: (sData.qos?.infer_ms) || inferenceTime,
@@ -775,6 +1279,7 @@ export default function App() {
             }
           };
 
+          applyClinicalReport(result, buildPatientSnapshot());
           setAnalysisResult(result);
           setHistory(prev => [result, ...prev]);
           setGpuServerOnline(true);
@@ -814,7 +1319,9 @@ export default function App() {
         psnr: computedPsnr,
         ssim: computedSsim,
         mse: (65025 / Math.pow(10, computedPsnr / 10)).toFixed(4),
-        ber: "0.00%",
+        ber: null,
+        isRestored: null,
+        isDecryptOk: null,
         deltaAccuracy: deltaAccT2Str,
         deltaAccuracyT1: deltaAccT1Str,
         deltaAccuracyT1Num: emp.delta_t1,
@@ -851,6 +1358,7 @@ export default function App() {
         }
       };
 
+      applyClinicalReport(result, buildPatientSnapshot());
       setAnalysisResult(result);
       setHistory(prev => [result, ...prev]);
       setIsAnalyzing(false);
@@ -882,7 +1390,7 @@ export default function App() {
     <div className={`min-h-screen ${darkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'} transition-colors duration-200`}>
       
       {/* Header Bar Klinis */}
-      <header className="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+      <header className="no-print sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           
           <button
@@ -973,7 +1481,7 @@ export default function App() {
               </button>
             ) : (
               <button 
-                onClick={() => { setAnalysisResult(null); setCustomImageSrc(null); setPreprocessingBadge("Silakan unggah citra radiograf panoramik (OPG)"); }}
+                onClick={() => { setAnalysisResult(null); setCustomImageSrc(null); fullImageRef.current = null;setPreprocessingBadge("Silakan unggah citra radiograf panoramik (OPG)"); }}
                 className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition"
               >
                 Reset
@@ -1296,8 +1804,8 @@ export default function App() {
 
       {/* Main Container (Workspace Analisis) */}
       {activePage === "workspace" && (
-      <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
-        <div className="flex items-center justify-between">
+      <main className="no-print max-w-7xl mx-auto px-6 py-6 space-y-6">
+        <div className="no-print flex items-center justify-between">
           <button
             type="button"
             onClick={() => setActivePage("home")}
@@ -1312,7 +1820,7 @@ export default function App() {
         {/* =================================================================== */}
         {/* SECTION 1: UNGGAH RADIOGRAF OTOMATIS & KONFIGURASI PAYLOAD DINAMIS  */}
         {/* =================================================================== */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm space-y-5">
+        <div className="no-print bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm space-y-5">
           
           <div className="border-b border-slate-100 dark:border-slate-700/60 pb-3">
             <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1476,11 +1984,11 @@ export default function App() {
                         onChange={(e) => handleModelChange(e.target.value)}
                         className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium"
                       >
-                        <option value="ensemble_best2">ENSEMBLE (CONVNEXT_TINY + VGG16) — Terbaik</option>
-                        <option value="vgg16">VGG16 (14.99M Params)</option>
+                        <option value="ensemble_best2">ENSEMBLE (CONVNEXT_TINY + RESNET50) — Terbaik</option>
                         <option value="convnext_tiny">CONVNEXT_TINY (28.26M Params)</option>
-                        <option value="convnext_femto">CONVNEXT_FEMTO (5.05M Params)</option>
                         <option value="resnet50">RESNET50 (24.56M Params)</option>
+                        <option value="convnext_femto">CONVNEXT_FEMTO (5.05M Params)</option>
+                        <option value="vgg16">VGG16 (14.99M Params)</option>
                         <option value="convnext_atto">CONVNEXT_ATTO (3.55M Params)</option>
                       </select>
                     </div>
@@ -1899,7 +2407,7 @@ export default function App() {
         {/* =================================================================== */}
         {analysisResult && (
           <div className="space-y-6 animate-fadeIn">
-            
+
             {/* Peringatan Tegas Jika Hasil Berasal dari Mode Simulasi Offline */}
             {analysisResult.isOfflineFallback && (
               <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
@@ -1930,7 +2438,7 @@ export default function App() {
                 <div><span className="text-slate-400">Waktu:</span> <span>{analysisResult.timestamp}</span></div>
               </div>
 
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="no-print flex items-center gap-2 flex-wrap">
                 <div className="flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-100 dark:bg-slate-900 text-xs">
                   <button
                     onClick={() => setActiveTab("all")}
@@ -1953,7 +2461,7 @@ export default function App() {
                 </div>
 
                 <button 
-                  onClick={() => window.print()}
+                  onClick={handlePrintResult}
                   className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-medium transition flex items-center gap-1.5"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -1962,11 +2470,29 @@ export default function App() {
               </div>
             </div>
 
+            {/* Lokalisasi YOLO: nomor gigi FDI dan temuan restorasi/kelainan */}
+            {(activeTab === 'all' || activeTab === 'ai') && (
+              <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm print:hidden">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 mb-3">
+                  <svg className="w-4 h-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+                  <span>Lokalisasi YOLO (Bounding Box)</span>
+                </div>
+                <YoloOverlayViewer
+                  src={analysisResult.customSrc}
+                  yolo={analysisResult.yolo}
+                  showTeeth={showToothBoxes}
+                  showFindings={showFindingBoxes}
+                  onToggleTeeth={setShowToothBoxes}
+                  onToggleFindings={setShowFindingBoxes}
+                />
+              </div>
+            )}
+
             {/* =============================================================== */}
             {/* KOMPARASI DUAL VISUALISASI CITRA (ASLI VS TER-WATERMARK)          */}
             {/* =============================================================== */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              
+            <div className="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-5 print:gap-3">
+
               {/* Kartu 1: Citra Asli (Raw Baseline) */}
               {(activeTab === 'all' || activeTab === 'ai' || activeTab === 'watermark') && (
                 <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm flex flex-col justify-between">
@@ -2048,7 +2574,7 @@ export default function App() {
                       link.download = `opg_watermarked_${analysisResult.payload}bit_${safeName}.png`;
                       link.click();
                     }}
-                    className="mt-3 w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition flex items-center justify-center gap-1.5 shadow-sm"
+                    className="no-print mt-3 w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition flex items-center justify-center gap-1.5 shadow-sm"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     <span>Unduh Citra Ber-Watermark (PNG)</span>
@@ -2188,11 +2714,13 @@ export default function App() {
                 <div className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 ${
                   analysisResult.task1.urgency === 'TINGGI'
                     ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900'
+                    : analysisResult.task1.urgency === 'SEDANG'
+                    ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900'
                     : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900'
                 }`}>
-                  <span className="w-2.5 h-2.5 rounded-full bg-current animate-ping"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-current animate-ping print:animate-none"></span>
                   <span>
-                    URGENSI KLINIS: {analysisResult.task1.urgency} — {analysisResult.task1.urgency === 'TINGGI' ? 'Perlu Intervensi Segera Dokter Gigi' : 'Kondisi Fisiologis Normal / Kontrol Rutin'}
+                    URGENSI KLINIS: {analysisResult.task1.urgency} — {analysisResult.urgencyLabel || URGENCY_LABEL[analysisResult.task1.urgency] || '-'}
                   </span>
                 </div>
 
@@ -2219,7 +2747,7 @@ export default function App() {
                 <div>
                   <h4 className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                    REKOMENDASI DOKTER GIGI SPESIALIS:
+                    REKOMENDASI TINDAK LANJUT:
                   </h4>
                   <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed bg-amber-50/50 dark:bg-amber-950/20 p-3 rounded-xl border border-amber-200 dark:border-amber-900/40">
                     {analysisResult.recommendation}
@@ -2240,8 +2768,14 @@ export default function App() {
                     </svg>
                     <span>Penilaian Digital Watermarking & Integritas Medis</span>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
-                    TERVERIFIKASI LOSSLESS
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${
+                    analysisResult.wmReport?.lossless
+                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                      : analysisResult.wmReport?.verified
+                      ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                      : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                  }`}>
+                    {analysisResult.wmReport?.badge || 'BELUM DIVERIFIKASI'}
                   </span>
                 </div>
 
@@ -2253,7 +2787,7 @@ export default function App() {
                     <span className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
                       {analysisResult.psnr} dB
                     </span>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Ambang batas medis &gt; 40 dB (Kualitas Tak Kasat Mata)</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5">{analysisResult.wmReport?.psnrNote}</p>
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
@@ -2261,7 +2795,7 @@ export default function App() {
                     <span className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
                       {analysisResult.ssim}
                     </span>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Morfologi anatomi gigi 100% identik</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5">{analysisResult.wmReport?.ssimNote}</p>
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
@@ -2322,7 +2856,11 @@ export default function App() {
                       </tr>
                       <tr>
                         <td className="py-2 px-3 text-slate-500">Bit Error Rate (BER):</td>
-                        <td className="py-2 px-3 font-mono text-emerald-600 font-bold">{analysisResult.ber} (Lossless Extraction)</td>
+                        <td className={`py-2 px-3 font-mono font-bold ${analysisResult.wmReport?.lossless ? 'text-emerald-600' : 'text-amber-600'}`}>{analysisResult.wmReport?.berText}</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 px-3 text-slate-500">Verifikasi Pemulihan &amp; Dekripsi:</td>
+                        <td className={`py-2 px-3 font-semibold ${analysisResult.wmReport?.lossless ? 'text-emerald-600' : 'text-amber-600'}`}>{analysisResult.wmReport?.restoreText}</td>
                       </tr>
                       <tr className="bg-slate-50/50 dark:bg-slate-900/50">
                         <td className="py-2 px-3 text-slate-500">Distorsi Piksel Citra (MSE):</td>
@@ -2352,7 +2890,7 @@ export default function App() {
                     Kesimpulan Evaluasi Pengaruh Watermarking:
                   </p>
                   <p className="leading-relaxed">
-                    Penyisipan digital watermarking berbasis Difference Expansion dengan enkripsi AES-128 menghasilkan <strong>pengaruh performa empiris Δ Acc T2 = {analysisResult.deltaAccuracyT2} dan Δ Acc T1 = {analysisResult.deltaAccuracyT1}</strong> pada arsitektur {analysisResult.model}. Citra mempertahankan fidelitas radiologis tinggi (PSNR {analysisResult.psnr} dB, SSIM {analysisResult.ssim}) serta integritas payload lossless (BER {analysisResult.ber}) sehingga menjamin keamanan dan autentikasi rekam medis tanpa risiko degradasi diagnostik klinis bermakna.
+                    {analysisResult.wmReport?.conclusion}
                   </p>
                 </div>
 
@@ -2366,7 +2904,7 @@ export default function App() {
         {/* =================================================================== */}
         {/* SECTION 3: RIWAYAT PEMERIKSAAN & EKSPOR CSV                        */}
         {/* =================================================================== */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm space-y-4">
+        <div className="no-print bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-semibold text-sm">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -2427,7 +2965,7 @@ export default function App() {
                       <td className="py-2.5 px-3 font-mono">{item.ssim}</td>
                       <td className="py-2.5 px-3 font-sans">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                          item.task1.urgency === 'TINGGI' ? 'text-rose-600' : 'text-emerald-600'
+                          item.task1.urgency === 'TINGGI' ? 'text-rose-600' : item.task1.urgency === 'SEDANG' ? 'text-amber-600' : 'text-emerald-600'
                         }`}>
                           {item.task1.urgency}
                         </span>
@@ -2451,8 +2989,11 @@ export default function App() {
       </main>
       )}
 
+      {/* Laporan cetak PDF: hanya identitas pasien, citra, dan hasil diagnosis */}
+      {activePage === "workspace" && analysisResult && <PrintReport result={analysisResult} />}
+
       {/* Footer Akademis Tugas Akhir */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-400">
+      <footer className="no-print border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-400">
         <p className="font-semibold text-slate-600 dark:text-slate-300">DentalScan-MTL & SafeWatermark © 2026</p>
         <p className="mt-1">
           Tugas Akhir: Rafika Az Zahra Kusumastuti (5027231050) • Dosen Pembimbing: Hafara Firdausi, S.Kom., M.Kom. & Gagatsatya Adiatmaja, S.T., M.Kom.

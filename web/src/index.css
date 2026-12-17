@@ -57,6 +57,11 @@
   animation: floatCard 6s ease-in-out infinite;
 }
 
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
 @media print {
   .no-print {
     display: none !important;
@@ -64,8 +69,22 @@
   .print-only {
     display: block !important;
   }
-  body {
+  html,
+  body,
+  .min-h-screen {
     background: white !important;
     color: black !important;
+    min-height: 0 !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+  /* Kartu hasil tidak terpotong di tengah halaman */
+  .rounded-2xl,
+  .rounded-xl {
+    break-inside: avoid;
   }
 }
